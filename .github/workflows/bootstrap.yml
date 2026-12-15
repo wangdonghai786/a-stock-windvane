@@ -15,7 +15,7 @@ jobs:
 
       - name: Download project bundle
         env:
-          BUNDLE_URL: 'https://aka.doubaocdn.com/s/z7hVBcV7us'
+          BUNDLE_URL: 'https://aka.doubaocdn.com/s/dlZp5kfrlL'
         run: |
           curl -L --fail --retry 3 --retry-delay 2 "$BUNDLE_URL" -o /tmp/bundle.zip
           mkdir -p /tmp/bundle
@@ -30,7 +30,6 @@ jobs:
             --exclude '.bootstrap' \
             /tmp/bundle/ ./
           git add -A
-          git add -f assets/*.png
 
       - name: Commit and push
         run: |
