@@ -18,13 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Download project bundle
-        env:
-          BUNDLE_URL: 'https://aka.doubaocdn.com/s/dlZp5kfrlL'
-        run: |
-          curl -L --fail --retry 3 --retry-delay 2 "$BUNDLE_URL" -o /tmp/bundle.zip
-          mkdir -p /tmp/bundle
-          unzip -q /tmp/bundle.zip -d /tmp/bundle
+      - name: Checkout published site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,7 +33,6 @@ jobs:
         run: python -m pip install --quiet requests
 
       - name: Build snapshot
-        working-directory: /tmp/bundle
         run: python scripts/build_data.py
 
       - name: Publish refreshed snapshot to gh-pages
@@ -43,7 +40,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: /tmp/bundle
+          publish_dir: ./
           force_orphan: true
           user_name: 'github-actions[bot]'
           user_email: '41898282+github-actions[bot]@users.noreply.github.com'
