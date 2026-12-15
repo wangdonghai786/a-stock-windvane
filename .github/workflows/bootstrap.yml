@@ -1,0 +1,47 @@
+name: Bootstrap project files
+
+on:
+  push:
+    paths:
+      - '.bootstrap/trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.event.head_commit.message != 'chore: import A股风向标'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download project bundle
+        env:
+          BUNDLE_URL: 'https://aka.doubaocdn.com/s/z7hVBcV7us'
+        run: |
+          curl -L --fail --retry 3 --retry-delay 2 "$BUNDLE_URL" -o /tmp/bundle.zip
+          mkdir -p /tmp/bundle
+          unzip -q /tmp/bundle.zip -d /tmp/bundle
+          ls -la /tmp/bundle
+
+      - name: Sync files into repository
+        run: |
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.github/workflows/bootstrap.yml' \
+            --exclude '.bootstrap' \
+            /tmp/bundle/ ./
+          git add -A
+          git add -f assets/*.png
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "No files to import."
+            exit 0
+          fi
+          git commit -m "chore: import A股风向标"
+          git push
