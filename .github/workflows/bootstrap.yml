@@ -1,9 +1,6 @@
 name: Bootstrap project files
 
-on:
-  push:
-    paths:
-      - '.bootstrap/trigger'
+on: push
 
 permissions:
   contents: write
