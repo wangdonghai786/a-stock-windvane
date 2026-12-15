@@ -41,4 +41,4 @@ jobs:
             exit 0
           fi
           git commit -m "chore: import A股风向标"
-          git push
+          git push origin HEAD:main
