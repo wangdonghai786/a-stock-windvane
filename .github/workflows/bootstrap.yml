@@ -16,21 +16,18 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Download project bundle
-        env:
-          BUNDLE_URL: 'https://aka.doubaocdn.com/s/dlZp5kfrlL'
-        run: |
-          curl -L --fail --retry 3 --retry-delay 2 "$BUNDLE_URL" -o /tmp/bundle.zip
-          mkdir -p /tmp/bundle
-          unzip -q /tmp/bundle.zip -d /tmp/bundle
-          ls -la /tmp/bundle
+      - name: Checkout published site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: /tmp/bundle
+          publish_dir: ./
           force_orphan: true
           user_name: 'github-actions[bot]'
           user_email: '41898282+github-actions[bot]@users.noreply.github.com'
