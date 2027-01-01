@@ -1,0 +1,51 @@
+{
+  "name": "A股风向标 · 每日观察",
+  "short_name": "A股风向标",
+  "description": "用公开行情与资讯，整理国电南自、辉煌科技两只重点股的模型倾向，并给出每日 5 只 A 股观察候选。不是投资建议。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F7F2E7",
+  "theme_color": "#0E2F28",
+  "categories": ["finance", "news", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "双股研判",
+      "short_name": "双股",
+      "description": "查看国电南自与辉煌科技的模型倾向",
+      "url": "./#focus",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "每日 5 股",
+      "short_name": "五股",
+      "description": "查看今日 5 只观察候选",
+      "url": "./#picks",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
